@@ -25,7 +25,7 @@ const videos = fs
       <ul>
         {videos.map((video) => (
           <li>
-              <video src={video.src} controls preload="metadata">
+              <video src={video.src} controls loop preload="metadata">
               Your browser does not support the video tag.
             </video>
           </li>
