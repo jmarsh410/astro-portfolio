@@ -1,0 +1,67 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import Layout from "../layouts/Layout.astro";
+
+const videoDir = path.resolve('public/animations');
+const videos = fs
+  .readdirSync(videoDir)
+  .filter((file) => file.toLowerCase().endsWith('.mov'))
+  .sort()
+  .map((file) => ({
+    name: file,
+    src: `/animations/${encodeURIComponent(file)}`,
+  }));
+---
+
+<Layout>
+  <main class="skinny">
+    <section class="playground">
+      <h1>Playground</h1>
+      <p>A place for fun ideas and code to play with.</p>
+    </section>
+    <section>
+      <h2>Animation Examples</h2>
+      <ul>
+        {videos.map((video) => (
+          <li>
+              <video src={video.src} controls preload="metadata">
+              Your browser does not support the video tag.
+            </video>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </main>
+</Layout>
+
+<style>
+  ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: auto;
+    gap: var(--spacer-2);
+  }
+  li {
+    background: var(--black-8);
+  }
+
+  .playground {
+    margin: var(--spacer-2) 0 var(--spacer-4) 0;
+  }
+
+  h1, p {
+    text-align: center;
+  }
+
+  h2 {
+    margin-bottom: var(--spacer);
+  }
+
+  section {
+    margin-block-end: var(--spacer-2);
+  }
+</style>

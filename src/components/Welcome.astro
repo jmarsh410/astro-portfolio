@@ -25,6 +25,10 @@
         </div>
       </div>
     </div>
+    <a class="to-info" href="/#about">
+      <span class="sr-only">Go to about section</span>
+      <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down preview-icon"><path d="m6 9 6 6 6-6"/></svg>
+    </a>
   </section>
   <section id="hero">
     <h1 id="about">
@@ -91,6 +95,7 @@
   }
 
   #splash-page {
+    position: relative;
     /* margin-top: var(--spacer-3); */
     @media screen and (min-width: 768px) {
       margin-top: 0;
@@ -107,6 +112,21 @@
     max-inline-size: 80ch;
     margin: 0 auto var(--spacer-4);
     padding-inline: var(--spacer);
+  }
+
+  .to-info {
+    display: none;
+    @media screen and (min-width: 768px) {
+      display: block;
+      position: absolute;
+      left: 50%;
+      bottom: 10%;
+      transform: translateX(-50%);
+      color: white;
+      height: 4rem;
+      width: 4rem;
+      color: white;
+    }
   }
   #hero {
     text-align: center;
