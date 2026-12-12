@@ -6,13 +6,18 @@ const {
 const links = [
   {
     text: "About",
-    href: "/#about",
+    href: "/",
     isCurrent: pathname === "/",
   },
   {
     text: "Work",
     href: "/work",
     isCurrent: pathname === "/work",
+  },
+  {
+    text: "Playground",
+    href: "/playground",
+    isCurrent: pathname === "/playground",
   },
   // {
   //   text: "Resume",
@@ -27,7 +32,7 @@ const links = [
       links.map(({ href, text, isCurrent }) => {
         return (
           <li>
-            <a class={`${isCurrent ? "current" : ""}`} href={href}>
+            <a aria-current={isCurrent ? "page" : null} class={`${isCurrent ? "current" : ""}`} href={href}>
               <span>{text}</span>
             </a>
           </li>
