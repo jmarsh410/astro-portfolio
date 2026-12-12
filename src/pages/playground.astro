@@ -22,15 +22,46 @@ const videos = fs
     </section>
     <section>
       <h2>Animation Examples</h2>
-      {videos.map((video) => (
-        <video src={video.src} controls preload="metadata">
-          Your browser does not support the video tag.
-        </video>
-      ))}
+      <ul>
+        {videos.map((video) => (
+          <li>
+              <video src={video.src} controls preload="metadata">
+              Your browser does not support the video tag.
+            </video>
+          </li>
+        ))}
+      </ul>
     </section>
   </main>
 </Layout>
 
 <style>
-  
+  ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: auto;
+    gap: var(--spacer-2);
+  }
+  li {
+    background: var(--black-8);
+  }
+
+  .playground {
+    margin: var(--spacer-2) 0 var(--spacer-4) 0;
+  }
+
+  h1, p {
+    text-align: center;
+  }
+
+  h2 {
+    margin-bottom: var(--spacer);
+  }
+
+  section {
+    margin-block-end: var(--spacer-2);
+  }
 </style>
